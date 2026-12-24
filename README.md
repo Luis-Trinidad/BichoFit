@@ -13,7 +13,7 @@ báscula de bioimpedancia.
 [![Inertia](https://img.shields.io/badge/Inertia%203-9f50c9?style=flat-square)](https://inertiajs.com)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL%2016-4169e1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org)
 [![Docker](https://img.shields.io/badge/Docker-2496ed?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com)
-[![Tests](https://img.shields.io/badge/tests-81%20pasando-brightgreen?style=flat-square)](./tests)
+[![Tests](https://img.shields.io/badge/tests-85%20pasando-brightgreen?style=flat-square)](./tests)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue?style=flat-square)](LICENSE)
 [![PRs bienvenidos](https://img.shields.io/badge/PRs-bienvenidos-ff69b4?style=flat-square)](CONTRIBUTING.md)
 
@@ -27,9 +27,9 @@ báscula de bioimpedancia.
 | :------------------------------------------------------------------: | :--------------------------------------------------------: |
 |                   **Inicio** — propuesta de valor                    |            **Hoy** — arranque con racha semanal            |
 |              ![Inicio](docs/screenshots/01-inicio.png)               |            ![Hoy](docs/screenshots/02-hoy.png)             |
-| **Entrenamiento** — checklist por objetivo, GIF de guía y cronómetro | **Rutinas** — plan semanal editable con guardado por lotes |
+| **Entrenamiento** — checklist por objetivo, GIF de guía y cronómetro |  **Rutinas** — plan semanal con los músculos de cada día   |
 |       ![Entrenamiento](docs/screenshots/03-entrenamiento.png)        |        ![Rutinas](docs/screenshots/04-rutinas.png)         |
-|          **Progreso** — volumen, 1RM estimado y composición          |      **Cuerpo** — OCR de la báscula con confirmación       |
+|       **Progreso** — balance muscular, volumen y composición        |      **Cuerpo** — OCR de la báscula con confirmación       |
 |            ![Progreso](docs/screenshots/05-progreso.png)             |         ![Cuerpo](docs/screenshots/06-cuerpo.png)          |
 
 ---
@@ -223,6 +223,8 @@ seguridad: [SECURITY.md](SECURITY.md) (reporte privado, no issues públicos).
 
 - Ejercicios y guías visuales: [exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset)
   — media © [Gym Visual](https://gymvisual.com/) (180×180, con atribución)
+- Dibujo del mapa corporal: derivado de [MuscleMap](https://github.com/melihcolpan/MuscleMap)
+  de Melih Colpan (licencia MIT)
 - Construido con Laravel, Svelte, Inertia, Tailwind y Tesseract
 
 <div align="center">
