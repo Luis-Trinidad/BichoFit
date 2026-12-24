@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\RoutineItem;
 use App\Models\User;
 use App\Models\WorkoutSession;
+use App\Support\TrainingStats;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -33,7 +34,7 @@ class DashboardController extends Controller
                     ->where('date', '>=', $weekStart->toDateString())
                     ->count(),
                 // Racha: semanas consecutivas completadas (3+ sesiones terminadas)
-                'streak' => $this->streak($user),
+                'streak' => TrainingStats::streak($user),
             ],
             'recentSessions' => $recentSessions->map(fn (WorkoutSession $session) => [
                 'id' => $session->id,
@@ -60,38 +61,5 @@ class DashboardController extends Controller
                     ])->values()->all(),
                 ])->all(),
         ]);
-    }
-
-    /**
-     * Racha de semanas completadas seguidas: una semana cuenta cuando
-     * tiene al menos 3 sesiones terminadas. La semana en curso entra a
-     * la cadena al alcanzar las 3; hacia atrás todas deben cumplirla.
-     */
-    private function streak(User $user): int
-    {
-        $perWeek = $user->workoutSessions()
-            ->whereNotNull('finished_at')
-            ->get(['date'])
-            ->groupBy(fn ($session) => $session->date->startOfWeek()->format('o-W'))
-            ->map->count();
-
-        $cursor = now()->startOfWeek();
-        $streak = 0;
-
-        // La semana actual rompe la cadena solo cuando ya pasó y no se completó
-        if (($perWeek[$cursor->format('o-W')] ?? 0) < 3) {
-            $cursor = $cursor->subWeek();
-
-            if (($perWeek[$cursor->format('o-W')] ?? 0) < 3) {
-                return 0;
-            }
-        }
-
-        while (($perWeek[$cursor->format('o-W')] ?? 0) >= 3) {
-            $streak++;
-            $cursor = $cursor->subWeek();
-        }
-
-        return $streak;
     }
 }

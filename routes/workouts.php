@@ -3,10 +3,10 @@
 use App\Http\Controllers\BodyScanController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExerciseController;
-use App\Http\Controllers\RoutineController;
 use App\Http\Controllers\ProgressController;
-use App\Http\Controllers\VersionController;
+use App\Http\Controllers\RoutineController;
 use App\Http\Controllers\RoutineItemController;
+use App\Http\Controllers\VersionController;
 use App\Http\Controllers\Workout\HistoryController;
 use App\Http\Controllers\Workout\SessionController;
 use App\Http\Controllers\Workout\SetController;
@@ -48,6 +48,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('exercises/{exercise}', [ExerciseController::class, 'show'])
         ->whereNumber('exercise')->name('exercises.show');
     Route::post('exercises', [ExerciseController::class, 'store'])->name('exercises.store');
+    Route::post('exercises/{exercise}/favorite', [ExerciseController::class, 'toggleFavorite'])
+        ->whereNumber('exercise')->name('exercises.favorite');
     Route::delete('exercises/{exercise}', [ExerciseController::class, 'destroy'])
         ->whereNumber('exercise')->name('exercises.destroy');
 

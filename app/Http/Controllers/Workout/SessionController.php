@@ -127,6 +127,7 @@ class SessionController extends Controller
                     'gifUrl' => $exercise->resolvedGifUrl(),
                 ])->all(),
             'routineExerciseIds' => $routineExerciseIds->all(),
+            'favoriteIds' => $request->user()->favoriteExercises()->pluck('exercises.id')->all(),
         ]);
     }
 

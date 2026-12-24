@@ -64,6 +64,7 @@
         lastByExercise = {},
         exercises = [],
         routineExerciseIds = [],
+        favoriteIds = [],
     }: {
         session: SessionProp;
         routine?: { id: number; name: string; day: string | null } | null;
@@ -71,6 +72,7 @@
         lastByExercise?: Record<string, { reps: number; weightKg: number }>;
         exercises?: import('@/components/ExercisePickerDialog.svelte').ExerciseOption[];
         routineExerciseIds?: number[];
+        favoriteIds?: number[];
     } = $props();
 
     const isActive = $derived(session.finishedAt === null);
@@ -473,6 +475,7 @@
 <ExercisePickerDialog
     bind:open={pickerOpen}
     {exercises}
+    {favoriteIds}
     onselect={(id) => (stagedIds = [...new Set([...stagedIds, id])])}
 />
 

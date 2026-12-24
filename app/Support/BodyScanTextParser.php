@@ -46,7 +46,7 @@ class BodyScanTextParser
 
     /**
      * @return array<string, array{value: float, confidence: float}>
-     *         campo → valor detectado y confianza (0-1)
+     *                                                               campo → valor detectado y confianza (0-1)
      */
     public function parse(string $text): array
     {

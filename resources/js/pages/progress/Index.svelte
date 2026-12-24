@@ -13,8 +13,15 @@
 
 <script lang="ts">
     import { router } from '@inertiajs/svelte';
+    import { page } from '@inertiajs/svelte';
     import Chart from 'chart.js/auto';
     import AppHead from '@/components/AppHead.svelte';
+    import Heatmap from '@/components/Heatmap.svelte';
+    import BodyMap from '@/components/body/BodyMap.svelte';
+    import CalendarDays from '@lucide/svelte/icons/calendar-days';
+    import Dumbbell from '@lucide/svelte/icons/dumbbell';
+    import Flame from '@lucide/svelte/icons/flame';
+    import Scale from '@lucide/svelte/icons/scale';
     import { Badge } from '@/components/ui/badge';
     import { Button } from '@/components/ui/button';
     import { Card, CardContent } from '@/components/ui/card';
@@ -51,17 +58,62 @@
         waterPct?: number | null;
     }
 
+    interface StatCards {
+        totalWorkouts: number;
+        monthWorkouts: number;
+        streak: number;
+        weightDeltaKg: number | null;
+    }
+
+    interface HeatmapDay {
+        date: string;
+        minutes: number;
+    }
+
+    interface BalanceRegion {
+        region: string;
+        score: number;
+        level: number;
+    }
+
     let {
         weeklyVolume = [],
         exercises = [],
         selected = null,
         bodyComp = [],
+        statCards = { totalWorkouts: 0, monthWorkouts: 0, streak: 0, weightDeltaKg: null },
+        heatmap = [],
+        muscleBalance = [],
     }: {
         weeklyVolume?: { label: string; volume: number }[];
         exercises?: ExerciseSummary[];
         selected?: SelectedExercise | null;
         bodyComp?: BodyCompPoint[];
+        statCards?: StatCards;
+        heatmap?: HeatmapDay[];
+        muscleBalance?: BalanceRegion[];
     } = $props();
+
+    // Rango activo del balance muscular (query param ?rango=); al cambiar se
+    // navega conservando la ruta actual (con el ejercicio seleccionado, si lo hay)
+    const RANGOS = [
+        { valor: 'semana', label: 'Semana' },
+        { valor: '30d', label: '30 días' },
+        { valor: '90d', label: '90 días' },
+        { valor: 'todo', label: 'Todo' },
+    ];
+
+    const rangoActivo = $derived(new URLSearchParams(page.url.split('?')[1] ?? '').get('rango') ?? '30d');
+
+    function irRango(rango: string) {
+        const ruta = page.url.split('?')[0];
+        router.get(ruta, { rango }, { preserveScroll: true });
+    }
+
+    function formatoDelta(delta: number): string {
+        const signo = delta > 0 ? '+' : delta < 0 ? '−' : '';
+        return `${signo}${Math.abs(delta).toLocaleString('es', { maximumFractionDigits: 1 })} kg`;
+    }
 
         // --- gráfica: volumen semanal ---
     let volumeCanvas: HTMLCanvasElement | undefined = $state();
@@ -208,6 +260,89 @@
         <h1 class="text-2xl font-bold">Progreso</h1>
         <p class="text-sm text-muted-foreground">Tu evolución semana a semana.</p>
     </header>
+
+    <!-- Tarjetas de estadísticas -->
+    <div class="grid grid-cols-2 gap-3">
+        <Card>
+            <CardContent class="flex items-center justify-between gap-2 py-4">
+                <div class="min-w-0">
+                    <p class="truncate text-sm text-muted-foreground">Entrenamientos</p>
+                    <p class="text-3xl font-bold tabular-nums">{statCards.totalWorkouts.toLocaleString('es')}</p>
+                </div>
+                <Dumbbell class="size-5 shrink-0 text-primary" />
+            </CardContent>
+        </Card>
+        <Card>
+            <CardContent class="flex items-center justify-between gap-2 py-4">
+                <div class="min-w-0">
+                    <p class="truncate text-sm text-muted-foreground">Este mes</p>
+                    <p class="text-3xl font-bold tabular-nums">{statCards.monthWorkouts.toLocaleString('es')}</p>
+                </div>
+                <CalendarDays class="size-5 shrink-0 text-primary" />
+            </CardContent>
+        </Card>
+        <Card>
+            <CardContent class="flex items-center justify-between gap-2 py-4">
+                <div class="min-w-0">
+                    <p class="truncate text-sm text-muted-foreground">Racha</p>
+                    <p class="text-3xl font-bold tabular-nums">
+                        {statCards.streak.toLocaleString('es')} <span class="text-base font-medium text-muted-foreground">sem.</span>
+                    </p>
+                </div>
+                <Flame class="size-5 shrink-0 text-primary" />
+            </CardContent>
+        </Card>
+        <Card>
+            <CardContent class="flex items-center justify-between gap-2 py-4">
+                <div class="min-w-0">
+                    <p class="truncate text-sm text-muted-foreground">Peso 30 días</p>
+                    <p class="text-3xl font-bold tabular-nums">
+                        {statCards.weightDeltaKg !== null ? formatoDelta(statCards.weightDeltaKg) : '—'}
+                    </p>
+                </div>
+                <Scale class="size-5 shrink-0 text-primary" />
+            </CardContent>
+        </Card>
+    </div>
+
+    <!-- Heatmap de actividad -->
+    <Card>
+        <CardContent class="py-4">
+            <p class="mb-3 text-sm font-semibold">Actividad</p>
+            <Heatmap days={heatmap} />
+        </CardContent>
+    </Card>
+
+    <!-- Balance muscular -->
+    <Card>
+        <CardContent class="flex flex-col gap-3 py-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold">Balance muscular · series</p>
+                <div class="flex flex-wrap gap-1.5">
+                    {#each RANGOS as rango (rango.valor)}
+                        <button
+                            class={cn(
+                                'rounded-full border px-3 py-1.5 text-xs font-medium transition-all active:scale-95',
+                                rangoActivo === rango.valor
+                                    ? 'border-primary bg-primary text-primary-foreground'
+                                    : 'bg-background text-muted-foreground hover:bg-muted',
+                            )}
+                            onclick={() => irRango(rango.valor)}
+                        >
+                            {rango.label}
+                        </button>
+                    {/each}
+                </div>
+            </div>
+            {#if muscleBalance.length === 0}
+                <p class="py-4 text-center text-sm text-muted-foreground">
+                    Termina un entrenamiento y aquí se colorea lo que trabajas.
+                </p>
+            {:else}
+                <BodyMap balance={muscleBalance} />
+            {/if}
+        </CardContent>
+    </Card>
 
     <Card>
         <CardContent class="flex flex-col gap-2 py-4">

@@ -243,7 +243,7 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\RoutineController::update
-* @see app/Http/Controllers/RoutineController.php:89
+* @see app/Http/Controllers/RoutineController.php:92
 * @route '/routines/{routine}'
 */
 export const update = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -258,7 +258,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\RoutineController::update
-* @see app/Http/Controllers/RoutineController.php:89
+* @see app/Http/Controllers/RoutineController.php:92
 * @route '/routines/{routine}'
 */
 update.url = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -291,7 +291,7 @@ update.url = (args: { routine: number | { id: number } } | [routine: number | { 
 
 /**
 * @see \App\Http\Controllers\RoutineController::update
-* @see app/Http/Controllers/RoutineController.php:89
+* @see app/Http/Controllers/RoutineController.php:92
 * @route '/routines/{routine}'
 */
 update.patch = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -301,7 +301,7 @@ update.patch = (args: { routine: number | { id: number } } | [routine: number | 
 
 /**
 * @see \App\Http\Controllers\RoutineController::update
-* @see app/Http/Controllers/RoutineController.php:89
+* @see app/Http/Controllers/RoutineController.php:92
 * @route '/routines/{routine}'
 */
 const updateForm = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -316,7 +316,7 @@ const updateForm = (args: { routine: number | { id: number } } | [routine: numbe
 
 /**
 * @see \App\Http\Controllers\RoutineController::update
-* @see app/Http/Controllers/RoutineController.php:89
+* @see app/Http/Controllers/RoutineController.php:92
 * @route '/routines/{routine}'
 */
 updateForm.patch = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -333,7 +333,7 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\RoutineController::destroy
-* @see app/Http/Controllers/RoutineController.php:104
+* @see app/Http/Controllers/RoutineController.php:107
 * @route '/routines/{routine}'
 */
 export const destroy = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -348,7 +348,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\RoutineController::destroy
-* @see app/Http/Controllers/RoutineController.php:104
+* @see app/Http/Controllers/RoutineController.php:107
 * @route '/routines/{routine}'
 */
 destroy.url = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -381,7 +381,7 @@ destroy.url = (args: { routine: number | { id: number } } | [routine: number | {
 
 /**
 * @see \App\Http\Controllers\RoutineController::destroy
-* @see app/Http/Controllers/RoutineController.php:104
+* @see app/Http/Controllers/RoutineController.php:107
 * @route '/routines/{routine}'
 */
 destroy.delete = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -391,7 +391,7 @@ destroy.delete = (args: { routine: number | { id: number } } | [routine: number 
 
 /**
 * @see \App\Http\Controllers\RoutineController::destroy
-* @see app/Http/Controllers/RoutineController.php:104
+* @see app/Http/Controllers/RoutineController.php:107
 * @route '/routines/{routine}'
 */
 const destroyForm = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -406,7 +406,7 @@ const destroyForm = (args: { routine: number | { id: number } } | [routine: numb
 
 /**
 * @see \App\Http\Controllers\RoutineController::destroy
-* @see app/Http/Controllers/RoutineController.php:104
+* @see app/Http/Controllers/RoutineController.php:107
 * @route '/routines/{routine}'
 */
 destroyForm.delete = (args: { routine: number | { id: number } } | [routine: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

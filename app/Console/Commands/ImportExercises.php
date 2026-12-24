@@ -34,6 +34,7 @@ class ImportExercises extends Command
         'weighted' => 'Con peso',
         'stability ball' => 'Pelota de estabilidad',
         'e-z curl bar' => 'Barra Z',
+        'ez barbell' => 'Barra Z',
         'olympic barbell' => 'Barra olímpica',
         'rope' => 'Cuerda',
         'wheel roller' => 'Rueda abdominal',
@@ -42,6 +43,7 @@ class ImportExercises extends Command
         'stationary bike' => 'Bicicleta estática',
         'elliptical machine' => 'Elíptico',
         'skierg' => 'SkiErg',
+        'skierg machine' => 'SkiErg',
         'assisted' => 'Asistido',
         'medicine ball' => 'Pelota medicinal',
         'exercise ball' => 'Pelota de ejercicio',
@@ -50,6 +52,10 @@ class ImportExercises extends Command
         'tire' => 'Llanta',
         'trap bar' => 'Barra hexagonal',
         'grips' => 'Agarraderas',
+        'resistance band' => 'Banda elástica',
+        'bosu ball' => 'Bosu',
+        'hammer' => 'Martillo',
+        'stepmill machine' => 'Escalador',
     ];
 
     public function handle(): int

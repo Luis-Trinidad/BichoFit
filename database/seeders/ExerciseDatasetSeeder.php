@@ -2,14 +2,13 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Console\View\Components\Info;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
-use Illuminate\Filesystem\Filesystem;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Exercise;
+use App\Support\ExerciseNameTranslator;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Descarga y descomprime el dataset público de ejercicios con guías
@@ -24,7 +23,9 @@ class ExerciseDatasetSeeder extends Seeder
     use WithoutModelEvents;
 
     private const DATASET_REPO = 'https://github.com/hasaneyldrm/exercises-dataset';
+
     private const ARCHIVE_URL = self::DATASET_REPO.'/archive/refs/heads/main.tar.gz';
+
     private const CACHE_DIR = 'app/exercises-dataset-cache';
 
     public function run(): void
@@ -53,7 +54,7 @@ class ExerciseDatasetSeeder extends Seeder
 
     private function importExercises(array $records): void
     {
-        $translator = new \App\Support\ExerciseNameTranslator;
+        $translator = new ExerciseNameTranslator;
         $created = 0;
         $updated = 0;
 
@@ -61,7 +62,7 @@ class ExerciseDatasetSeeder extends Seeder
             $sourceId = (string) $record['id'];
             [$nameEs, $nameEn] = $translator->translate((string) $record['name']);
 
-            $exercise = \App\Models\Exercise::updateOrCreate(
+            $exercise = Exercise::updateOrCreate(
                 ['source_id' => $sourceId],
                 [
                     'name' => $nameEs,
@@ -207,6 +208,7 @@ class ExerciseDatasetSeeder extends Seeder
             'weighted' => 'Con peso',
             'stability ball' => 'Pelota de estabilidad',
             'e-z curl bar' => 'Barra Z',
+            'ez barbell' => 'Barra Z',
             'olympic barbell' => 'Barra olímpica',
             'rope' => 'Cuerda',
             'wheel roller' => 'Rueda abdominal',
@@ -215,6 +217,7 @@ class ExerciseDatasetSeeder extends Seeder
             'stationary bike' => 'Bicicleta estática',
             'elliptical machine' => 'Elíptico',
             'skierg' => 'SkiErg',
+            'skierg machine' => 'SkiErg',
             'assisted' => 'Asistido',
             'medicine ball' => 'Pelota medicinal',
             'exercise ball' => 'Pelota de ejercicio',
@@ -223,6 +226,10 @@ class ExerciseDatasetSeeder extends Seeder
             'tire' => 'Llanta',
             'trap bar' => 'Barra hexagonal',
             'grips' => 'Agarraderas',
+            'resistance band' => 'Banda elástica',
+            'bosu ball' => 'Bosu',
+            'hammer' => 'Martillo',
+            'stepmill machine' => 'Escalador',
         ][$key] ?? $equipment;
     }
 }

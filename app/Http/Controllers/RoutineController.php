@@ -69,14 +69,17 @@ class RoutineController extends Controller
             ],
             'exercises' => Exercise::forUser($request->user()->id)
                 ->orderBy('name')
-                ->get(['id', 'name', 'name_en', 'muscle_group', 'image_path'])
+                ->get(['id', 'name', 'name_en', 'muscle_group', 'image_path', 'target', 'secondary_muscles'])
                 ->map(fn (Exercise $exercise) => [
                     'id' => $exercise->id,
                     'name' => $exercise->name,
                     'nameEn' => $exercise->name_en,
                     'muscle_group' => $exercise->muscle_group,
                     'imageUrl' => $exercise->resolvedImageUrl(),
+                    'target' => $exercise->target,
+                    'secondaryMuscles' => $exercise->secondary_muscles,
                 ])->all(),
+            'favoriteIds' => $request->user()->favoriteExercises()->pluck('exercises.id')->all(),
         ]);
     }
 

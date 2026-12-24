@@ -42,11 +42,12 @@
         let stopped = false;
         let timer: ReturnType<typeof setInterval> | undefined;
 
-        async function check() {
+        // Arrow const (no hoisted) para conservar el estrechamiento de clientVersion
+        const check = async () => {
             if (stopped || needsUpdate) return;
             const newVersion = await checkOnce(clientVersion);
             if (newVersion) needsUpdate = true;
-        }
+        };
 
         // Poll periódico mientras la app está abierta
         timer = setInterval(check, 15_000);

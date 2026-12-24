@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\BodyScanFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,7 +34,7 @@ use Illuminate\Support\Carbon;
 ])]
 class BodyScan extends Model
 {
-    /** @use HasFactory<\Database\Factories\BodyScanFactory> */
+    /** @use HasFactory<BodyScanFactory> */
     use HasFactory;
 
     protected function casts(): array

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 export const show = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 show.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ show.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 show.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ show.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 show.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ show.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 const showForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const showForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 showForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ showForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 showForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 export const exercise = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ exercise.definition = {
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 exercise.url = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -124,7 +124,7 @@ exercise.url = (args: { exercise: string | number } | [exercise: string | number
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 exercise.get = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -134,7 +134,7 @@ exercise.get = (args: { exercise: string | number } | [exercise: string | number
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 exercise.head = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -144,7 +144,7 @@ exercise.head = (args: { exercise: string | number } | [exercise: string | numbe
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 const exerciseForm = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -154,7 +154,7 @@ const exerciseForm = (args: { exercise: string | number } | [exercise: string | 
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 exerciseForm.get = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -164,7 +164,7 @@ exerciseForm.get = (args: { exercise: string | number } | [exercise: string | nu
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 exerciseForm.head = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

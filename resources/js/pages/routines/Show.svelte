@@ -17,10 +17,12 @@
     import AppHead from '@/components/AppHead.svelte';
     import ExerciseDetailDialog from '@/components/ExerciseDetailDialog.svelte';
     import ExercisePickerDialog from '@/components/ExercisePickerDialog.svelte';
+    import BodyMap from '@/components/body/BodyMap.svelte';
     import { Badge } from '@/components/ui/badge';
     import { Button } from '@/components/ui/button';
     import { Card, CardContent } from '@/components/ui/card';
     import { Input } from '@/components/ui/input';
+    import { MUSCLE_TO_REGION, REGION_LABELS } from '@/lib/muscleMap';
     import { update as updateRoutine, destroy as destroyRoutine } from '@/routes/routines';
     import { store as startSession } from '@/routes/workout-sessions';
 
@@ -47,9 +49,11 @@
     let {
         routine,
         exercises = [],
+        favoriteIds = [],
     }: {
         routine: RoutineProp;
         exercises?: import('@/components/ExercisePickerDialog.svelte').ExerciseOption[];
+        favoriteIds?: number[];
     } = $props();
 
     // --- borrador local: nada se guarda hasta pulsar Guardar cambios ---
@@ -104,6 +108,37 @@
             items: draft.items.filter((item) => item.dayOfWeek === index + 1),
         })),
     );
+
+    const exerciseById = $derived(new Map(exercises.map((exercise) => [exercise.id, exercise])));
+
+    /**
+     * Músculos que trabaja un día: los principales (músculo objetivo de cada
+     * ejercicio) pintan fuerte y los secundarios más suave.
+     */
+    function musclesOfDay(items: DraftItem[]) {
+        const principales = new Set<string>();
+        const secundarios = new Set<string>();
+
+        for (const item of items) {
+            const exercise = exerciseById.get(item.exerciseId);
+            const principal = MUSCLE_TO_REGION[exercise?.target ?? ''];
+            if (principal) principales.add(principal);
+            for (const muscle of exercise?.secondaryMuscles ?? []) {
+                const region = MUSCLE_TO_REGION[muscle];
+                if (region) secundarios.add(region);
+            }
+        }
+        for (const region of principales) secundarios.delete(region);
+
+        return {
+            principales: [...principales],
+            secundarios: [...secundarios],
+            balance: [
+                ...[...principales].map((region) => ({ region, score: 0, level: 4 })),
+                ...[...secundarios].map((region) => ({ region, score: 0, level: 1 })),
+            ],
+        };
+    }
 
     /** Objetivo "4x10-12" → {sets:4, reps:10, suffix:'-12'} (el sufijo de rango se conserva). */
     function parseItemTarget(target: string | null): { sets: string; reps: string; suffix: string } {
@@ -344,7 +379,7 @@
                                     min="1"
                                     max="20"
                                     placeholder="4"
-                                    class="h-8 w-14 text-center text-sm tabular-nums"
+                                    class="h-8 w-16 px-1 text-center text-sm tabular-nums"
                                     value={item.sets}
                                     oninput={(event) => setTargetPart(item.key, 'sets', event.currentTarget.value)}
                                     aria-label="Series del objetivo"
@@ -356,7 +391,7 @@
                                     min="1"
                                     max="100"
                                     placeholder="10"
-                                    class="h-8 w-14 text-center text-sm tabular-nums"
+                                    class="h-8 w-16 px-1 text-center text-sm tabular-nums"
                                     value={item.reps}
                                     oninput={(event) => setTargetPart(item.key, 'reps', event.currentTarget.value)}
                                     aria-label="Repeticiones del objetivo"
@@ -365,6 +400,30 @@
                             </div>
                         </Card>
                     {/each}
+                    {#if day.items.length > 0}
+                        {@const muscles = musclesOfDay(day.items)}
+                        {#if muscles.balance.length > 0}
+                            <Card>
+                                <CardContent class="flex flex-col gap-3 py-3">
+                                    <h3 class="text-sm font-semibold">Músculos que trabajas este día</h3>
+                                    <BodyMap balance={muscles.balance} compact plain />
+                                    <div class="flex flex-wrap gap-1.5">
+                                        {#each muscles.principales as region (region)}
+                                            <Badge>{REGION_LABELS[region] ?? region}</Badge>
+                                        {/each}
+                                        {#each muscles.secundarios as region (region)}
+                                            <Badge variant="secondary">{REGION_LABELS[region] ?? region}</Badge>
+                                        {/each}
+                                    </div>
+                                    {#if muscles.secundarios.length > 0}
+                                        <p class="text-xs text-muted-foreground">
+                                            Fuerte: músculo principal · suave: músculos de apoyo
+                                        </p>
+                                    {/if}
+                                </CardContent>
+                            </Card>
+                        {/if}
+                    {/if}
                 {/if}
             </section>
         {/each}
@@ -409,6 +468,7 @@
 <ExercisePickerDialog
     bind:open={pickerOpen}
     {exercises}
+    {favoriteIds}
     onselect={(id) => addExercise(id)}
 />
 

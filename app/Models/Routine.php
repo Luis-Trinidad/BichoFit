@@ -43,7 +43,7 @@ class Routine extends Model
      * Sincroniza los items con el estado deseado en una transacción:
      * borra los ausentes, actualiza los que traen id y crea los nuevos.
      *
-     * @param array<int, array{id?: int|null, exercise_id: int, day_of_week: int, position: int, target?: string|null}> $items
+     * @param  array<int, array{id?: int|null, exercise_id: int, day_of_week: int, position: int, target?: string|null}>  $items
      */
     public function syncItems(array $items): void
     {

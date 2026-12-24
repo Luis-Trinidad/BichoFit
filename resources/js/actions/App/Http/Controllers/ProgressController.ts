@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 const ProgressController969148ad13eb7575c5e2a15b7adfcc2c = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ ProgressController969148ad13eb7575c5e2a15b7adfcc2c.definition = {
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 ProgressController969148ad13eb7575c5e2a15b7adfcc2c.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ ProgressController969148ad13eb7575c5e2a15b7adfcc2c.url = (options?: RouteQueryOp
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 ProgressController969148ad13eb7575c5e2a15b7adfcc2c.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ ProgressController969148ad13eb7575c5e2a15b7adfcc2c.get = (options?: RouteQueryOp
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 ProgressController969148ad13eb7575c5e2a15b7adfcc2c.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ ProgressController969148ad13eb7575c5e2a15b7adfcc2c.head = (options?: RouteQueryO
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 const ProgressController969148ad13eb7575c5e2a15b7adfcc2cForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const ProgressController969148ad13eb7575c5e2a15b7adfcc2cForm = (options?: RouteQ
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 ProgressController969148ad13eb7575c5e2a15b7adfcc2cForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ ProgressController969148ad13eb7575c5e2a15b7adfcc2cForm.get = (options?: RouteQue
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress'
 */
 ProgressController969148ad13eb7575c5e2a15b7adfcc2cForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -81,7 +81,7 @@ ProgressController969148ad13eb7575c5e2a15b7adfcc2cForm.head = (options?: RouteQu
 ProgressController969148ad13eb7575c5e2a15b7adfcc2c.form = ProgressController969148ad13eb7575c5e2a15b7adfcc2cForm
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 const ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1f = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -96,7 +96,7 @@ ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1f.definition = {
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1f.url = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -123,7 +123,7 @@ ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1f.url = (args: { exercise: stri
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1f.get = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -133,7 +133,7 @@ ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1f.get = (args: { exercise: stri
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1f.head = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -143,7 +143,7 @@ ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1f.head = (args: { exercise: str
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 const ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1fForm = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -153,7 +153,7 @@ const ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1fForm = (args: { exercise
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1fForm.get = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -163,7 +163,7 @@ ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1fForm.get = (args: { exercise: 
 
 /**
 * @see \App\Http\Controllers\ProgressController::__invoke
-* @see app/Http/Controllers/ProgressController.php:12
+* @see app/Http/Controllers/ProgressController.php:14
 * @route '/progress/{exercise}'
 */
 ProgressControllerbe73b85ff4cf9d027c5ec899e2043e1fForm.head = (args: { exercise: string | number } | [exercise: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

@@ -162,7 +162,7 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::finish
-* @see app/Http/Controllers/Workout/SessionController.php:133
+* @see app/Http/Controllers/Workout/SessionController.php:134
 * @route '/workout-sessions/{session}/finish'
 */
 export const finish = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -177,7 +177,7 @@ finish.definition = {
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::finish
-* @see app/Http/Controllers/Workout/SessionController.php:133
+* @see app/Http/Controllers/Workout/SessionController.php:134
 * @route '/workout-sessions/{session}/finish'
 */
 finish.url = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -210,7 +210,7 @@ finish.url = (args: { session: number | { id: number } } | [session: number | { 
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::finish
-* @see app/Http/Controllers/Workout/SessionController.php:133
+* @see app/Http/Controllers/Workout/SessionController.php:134
 * @route '/workout-sessions/{session}/finish'
 */
 finish.post = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -220,7 +220,7 @@ finish.post = (args: { session: number | { id: number } } | [session: number | {
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::finish
-* @see app/Http/Controllers/Workout/SessionController.php:133
+* @see app/Http/Controllers/Workout/SessionController.php:134
 * @route '/workout-sessions/{session}/finish'
 */
 const finishForm = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -230,7 +230,7 @@ const finishForm = (args: { session: number | { id: number } } | [session: numbe
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::finish
-* @see app/Http/Controllers/Workout/SessionController.php:133
+* @see app/Http/Controllers/Workout/SessionController.php:134
 * @route '/workout-sessions/{session}/finish'
 */
 finishForm.post = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -242,7 +242,7 @@ finish.form = finishForm
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::destroy
-* @see app/Http/Controllers/Workout/SessionController.php:142
+* @see app/Http/Controllers/Workout/SessionController.php:143
 * @route '/workout-sessions/{session}'
 */
 export const destroy = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -257,7 +257,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::destroy
-* @see app/Http/Controllers/Workout/SessionController.php:142
+* @see app/Http/Controllers/Workout/SessionController.php:143
 * @route '/workout-sessions/{session}'
 */
 destroy.url = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -290,7 +290,7 @@ destroy.url = (args: { session: number | { id: number } } | [session: number | {
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::destroy
-* @see app/Http/Controllers/Workout/SessionController.php:142
+* @see app/Http/Controllers/Workout/SessionController.php:143
 * @route '/workout-sessions/{session}'
 */
 destroy.delete = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -300,7 +300,7 @@ destroy.delete = (args: { session: number | { id: number } } | [session: number 
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::destroy
-* @see app/Http/Controllers/Workout/SessionController.php:142
+* @see app/Http/Controllers/Workout/SessionController.php:143
 * @route '/workout-sessions/{session}'
 */
 const destroyForm = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -315,7 +315,7 @@ const destroyForm = (args: { session: number | { id: number } } | [session: numb
 
 /**
 * @see \App\Http\Controllers\Workout\SessionController::destroy
-* @see app/Http/Controllers/Workout/SessionController.php:142
+* @see app/Http/Controllers/Workout/SessionController.php:143
 * @route '/workout-sessions/{session}'
 */
 destroyForm.delete = (args: { session: number | { id: number } } | [session: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

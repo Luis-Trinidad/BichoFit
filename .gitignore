@@ -38,3 +38,13 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Estado local de herramientas de IA
+/.agents
+/.mimosa
+/.v2c
+/.video_agent
+/.zcode
+
+# Override local de compose para esta máquina
+/docker-compose.override.yml

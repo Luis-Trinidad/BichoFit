@@ -15,7 +15,7 @@ class ExerciseController extends Controller
         $exercises = Exercise::forUser($request->user()->id)
             ->orderBy('muscle_group')
             ->orderBy('name')
-            ->get(['id', 'name', 'name_en', 'muscle_group', 'user_id', 'equipment', 'image_path', 'gif_path']);
+            ->get(['id', 'name', 'name_en', 'muscle_group', 'user_id', 'equipment', 'image_path', 'gif_path', 'target', 'secondary_muscles']);
 
         $grouped = $exercises
             ->groupBy('muscle_group')
@@ -24,14 +24,33 @@ class ExerciseController extends Controller
                 'name' => $exercise->name,
                 'nameEn' => $exercise->name_en,
                 'isCustom' => $exercise->user_id !== null,
+                'muscleGroup' => $exercise->muscle_group,
                 'equipment' => $exercise->equipment,
                 'imageUrl' => $exercise->resolvedImageUrl(),
                 'hasGuide' => $exercise->gif_path !== null,
+                'target' => $exercise->target,
+                'secondaryMuscles' => $exercise->secondary_muscles,
             ])->all());
 
         return Inertia::render('exercises/Index', [
             'groups' => Arr::sortRecursive($grouped->all()),
+            'favoriteIds' => $request->user()->favoriteExercises()->pluck('exercises.id')->all(),
         ]);
+    }
+
+    /** Marca o desmarca un ejercicio como favorito del usuario. */
+    public function toggleFavorite(Request $request, Exercise $exercise)
+    {
+        $this->authorize('view', $exercise);
+
+        $attached = $request->user()->favoriteExercises()->where('exercises.id', $exercise->id)->exists();
+        if ($attached) {
+            $request->user()->favoriteExercises()->detach($exercise->id);
+        } else {
+            $request->user()->favoriteExercises()->syncWithoutDetaching([$exercise->id]);
+        }
+
+        return response()->json(['favorited' => ! $attached]);
     }
 
     /** Detalle completo (guía GIF + pasos) para el diálogo de información. */

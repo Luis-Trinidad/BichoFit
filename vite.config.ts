@@ -62,6 +62,12 @@ export default defineConfig({
             'resources/js/components/ui/*',
             'resources/js/routes/**',
             'resources/js/wayfinder/**',
+            // Estado local de herramientas de IA (no es código del proyecto)
+            '.agents/**',
+            '.mimosa/**',
+            '.v2c/**',
+            '.video_agent/**',
+            '.zcode/**',
         ],
         options: {
             denyWarnings: true,
@@ -87,6 +93,14 @@ export default defineConfig({
             'resources/js/wayfinder/**',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
+            // Assets generados (se commitean pre-construidos) y estado local
+            // de herramientas de IA: no son código fuente que formatear
+            'public/**',
+            '.agents/**',
+            '.mimosa/**',
+            '.v2c/**',
+            '.video_agent/**',
+            '.zcode/**',
         ],
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],
