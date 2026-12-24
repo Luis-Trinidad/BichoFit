@@ -6,21 +6,30 @@
       "_wayfinder-BRQuM_6D.js"
     ]
   },
-  "_ExerciseDetailDialog-BysON925.js": {
-    "file": "assets/ExerciseDetailDialog-BysON925.js",
-    "name": "ExerciseDetailDialog",
+  "_BodyMap-C7oFmz8a.css": {
+    "file": "assets/BodyMap-C7oFmz8a.css",
+    "src": "_BodyMap-C7oFmz8a.css"
+  },
+  "_BodyMap-CUVGi2H4.js": {
+    "file": "assets/BodyMap-CUVGi2H4.js",
+    "name": "BodyMap",
     "imports": [
       "_wayfinder-BRQuM_6D.js",
-      "_spinner-DYzbPQEB.js",
-      "_badge-B9tqNZt4.js",
-      "_dialog-BT4gQxG6.js"
+      "resources/js/app.ts"
+    ],
+    "dynamicImports": [
+      "resources/js/lib/bodyPaths.ts"
+    ],
+    "css": [
+      "assets/BodyMap-C7oFmz8a.css"
     ]
   },
-  "_ExercisePickerDialog-CnwRsfdB.js": {
-    "file": "assets/ExercisePickerDialog-CnwRsfdB.js",
+  "_ExercisePickerDialog-8aB36ryd.js": {
+    "file": "assets/ExercisePickerDialog-8aB36ryd.js",
     "name": "ExercisePickerDialog",
     "imports": [
       "_wayfinder-BRQuM_6D.js",
+      "_favorites-BiOzqa_g.js",
       "_spinner-DYzbPQEB.js",
       "_badge-B9tqNZt4.js",
       "_input-CoA2rbSa.js",
@@ -41,8 +50,8 @@
       "_wayfinder-BRQuM_6D.js"
     ]
   },
-  "_PasskeyVerify-B15tf80o.js": {
-    "file": "assets/PasskeyVerify-B15tf80o.js",
+  "_PasskeyVerify-C2scPK49.js": {
+    "file": "assets/PasskeyVerify-C2scPK49.js",
     "name": "PasskeyVerify",
     "imports": [
       "_utils-DKenN4f-.js",
@@ -79,6 +88,14 @@
       "_wayfinder-BRQuM_6D.js"
     ]
   },
+  "_calendar-days-Xr2OgTmn.js": {
+    "file": "assets/calendar-days-Xr2OgTmn.js",
+    "name": "calendar-days",
+    "imports": [
+      "_wayfinder-BRQuM_6D.js",
+      "_Icon-BL44cOJV.js"
+    ]
+  },
   "_card-CaCshrea.js": {
     "file": "assets/card-CaCshrea.js",
     "name": "card",
@@ -109,6 +126,25 @@
       "_utils-DKenN4f-.js",
       "_wayfinder-BRQuM_6D.js",
       "_legacy-C12j1rhO.js"
+    ]
+  },
+  "_favorites-BiOzqa_g.js": {
+    "file": "assets/favorites-BiOzqa_g.js",
+    "name": "favorites",
+    "imports": [
+      "_wayfinder-BRQuM_6D.js",
+      "_Icon-BL44cOJV.js",
+      "_spinner-DYzbPQEB.js",
+      "_badge-B9tqNZt4.js",
+      "_dialog-BT4gQxG6.js"
+    ]
+  },
+  "_flame-s5GaxTzd.js": {
+    "file": "assets/flame-s5GaxTzd.js",
+    "name": "flame",
+    "imports": [
+      "_wayfinder-BRQuM_6D.js",
+      "_Icon-BL44cOJV.js"
     ]
   },
   "_fonts-CvgALTcK.css": {
@@ -246,7 +282,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-CNtTr0KV.css",
+    "file": "assets/app-Dp17Eepw.css",
     "name": "app",
     "names": [
       "app.css"
@@ -255,7 +291,7 @@
     "isEntry": true
   },
   "resources/js/app.ts": {
-    "file": "assets/app-CkFJg_ur.js",
+    "file": "assets/app-BAPcSJ7y.js",
     "name": "app",
     "src": "resources/js/app.ts",
     "isEntry": true,
@@ -290,8 +326,14 @@
       "assets/app-CJNePmAC.css"
     ]
   },
+  "resources/js/lib/bodyPaths.ts": {
+    "file": "assets/bodyPaths-Bl8LAn1o.js",
+    "name": "bodyPaths",
+    "src": "resources/js/lib/bodyPaths.ts",
+    "isDynamicEntry": true
+  },
   "resources/js/pages/Dashboard.svelte": {
-    "file": "assets/Dashboard-CqSBbOhw.js",
+    "file": "assets/Dashboard-DUUQWMyO.js",
     "name": "Dashboard",
     "src": "resources/js/pages/Dashboard.svelte",
     "isDynamicEntry": true,
@@ -299,6 +341,7 @@
       "_utils-DKenN4f-.js",
       "_wayfinder-BRQuM_6D.js",
       "_Icon-BL44cOJV.js",
+      "_flame-s5GaxTzd.js",
       "resources/js/app.ts",
       "_AppHead-DwhRRnqF.js",
       "_badge-B9tqNZt4.js",
@@ -310,20 +353,20 @@
     ]
   },
   "resources/js/pages/Welcome.svelte": {
-    "file": "assets/Welcome-BiqsRcV9.js",
+    "file": "assets/Welcome-VSgtxkrn.js",
     "name": "Welcome",
     "src": "resources/js/pages/Welcome.svelte",
     "isDynamicEntry": true,
     "imports": [
       "_utils-DKenN4f-.js",
       "_wayfinder-BRQuM_6D.js",
-      "_Icon-BL44cOJV.js",
+      "_calendar-days-Xr2OgTmn.js",
       "resources/js/app.ts",
       "_AppHead-DwhRRnqF.js"
     ]
   },
   "resources/js/pages/auth/ConfirmPassword.svelte": {
-    "file": "assets/ConfirmPassword-B2SYQ0Oc.js",
+    "file": "assets/ConfirmPassword-CaCbQAHF.js",
     "name": "ConfirmPassword",
     "src": "resources/js/pages/auth/ConfirmPassword.svelte",
     "isDynamicEntry": true,
@@ -338,11 +381,11 @@
       "_InputError-C62LS98A.js",
       "_label-gKX_gOX1.js",
       "_confirm-D8px2weI.js",
-      "_PasskeyVerify-B15tf80o.js"
+      "_PasskeyVerify-C2scPK49.js"
     ]
   },
   "resources/js/pages/auth/ForgotPassword.svelte": {
-    "file": "assets/ForgotPassword-o6BQJ6ha.js",
+    "file": "assets/ForgotPassword-B4B3AQQU.js",
     "name": "ForgotPassword",
     "src": "resources/js/pages/auth/ForgotPassword.svelte",
     "isDynamicEntry": true,
@@ -360,7 +403,7 @@
     ]
   },
   "resources/js/pages/auth/Login.svelte": {
-    "file": "assets/Login-DnFc8QyW.js",
+    "file": "assets/Login-BCo1GKzF.js",
     "name": "Login",
     "src": "resources/js/pages/auth/Login.svelte",
     "isDynamicEntry": true,
@@ -375,13 +418,13 @@
       "_InputError-C62LS98A.js",
       "_input-CoA2rbSa.js",
       "_label-gKX_gOX1.js",
-      "_PasskeyVerify-B15tf80o.js",
+      "_PasskeyVerify-C2scPK49.js",
       "_TextLink-CPh9_VA9.js",
       "_password-rge1EBvc.js"
     ]
   },
   "resources/js/pages/auth/Register.svelte": {
-    "file": "assets/Register-CRT8Dx6L.js",
+    "file": "assets/Register-BaG7eeeR.js",
     "name": "Register",
     "src": "resources/js/pages/auth/Register.svelte",
     "isDynamicEntry": true,
@@ -399,7 +442,7 @@
     ]
   },
   "resources/js/pages/auth/ResetPassword.svelte": {
-    "file": "assets/ResetPassword-BF4Cz5_B.js",
+    "file": "assets/ResetPassword-CJzMOwvf.js",
     "name": "ResetPassword",
     "src": "resources/js/pages/auth/ResetPassword.svelte",
     "isDynamicEntry": true,
@@ -417,7 +460,7 @@
     ]
   },
   "resources/js/pages/auth/TwoFactorChallenge.svelte": {
-    "file": "assets/TwoFactorChallenge-B3iC4sxq.js",
+    "file": "assets/TwoFactorChallenge-B4k3YBpa.js",
     "name": "TwoFactorChallenge",
     "src": "resources/js/pages/auth/TwoFactorChallenge.svelte",
     "isDynamicEntry": true,
@@ -432,7 +475,7 @@
     ]
   },
   "resources/js/pages/auth/VerifyEmail.svelte": {
-    "file": "assets/VerifyEmail-C6tdc3hR.js",
+    "file": "assets/VerifyEmail-DDxn8odf.js",
     "name": "VerifyEmail",
     "src": "resources/js/pages/auth/VerifyEmail.svelte",
     "isDynamicEntry": true,
@@ -447,7 +490,7 @@
     ]
   },
   "resources/js/pages/body-scans/Index.svelte": {
-    "file": "assets/Index-BovtLbh0.js",
+    "file": "assets/Index-492pthEI.js",
     "name": "Index",
     "src": "resources/js/pages/body-scans/Index.svelte",
     "isDynamicEntry": true,
@@ -464,7 +507,7 @@
     ]
   },
   "resources/js/pages/exercises/Index.svelte": {
-    "file": "assets/Index-B-LsWGgu.js",
+    "file": "assets/Index-akD08klD.js",
     "name": "Index",
     "src": "resources/js/pages/exercises/Index.svelte",
     "isDynamicEntry": true,
@@ -473,6 +516,7 @@
       "_wayfinder-BRQuM_6D.js",
       "_Icon-BL44cOJV.js",
       "_check-B-Ug2MVG.js",
+      "_favorites-BiOzqa_g.js",
       "resources/js/app.ts",
       "_AppHead-DwhRRnqF.js",
       "_badge-B9tqNZt4.js",
@@ -480,15 +524,15 @@
       "_InputError-C62LS98A.js",
       "_input-CoA2rbSa.js",
       "_label-gKX_gOX1.js",
-      "_ExerciseDetailDialog-BysON925.js",
-      "_dialog-BT4gQxG6.js"
+      "_dialog-BT4gQxG6.js",
+      "_BodyMap-CUVGi2H4.js"
     ],
     "css": [
       "assets/Index-CV-KWLNP.css"
     ]
   },
   "resources/js/pages/history/Index.svelte": {
-    "file": "assets/Index-DdytzLsf.js",
+    "file": "assets/Index-CZRvqmBR.js",
     "name": "Index",
     "src": "resources/js/pages/history/Index.svelte",
     "isDynamicEntry": true,
@@ -503,21 +547,24 @@
     ]
   },
   "resources/js/pages/progress/Index.svelte": {
-    "file": "assets/Index-DeaBw_gU.js",
+    "file": "assets/Index-BZqHlBT4.js",
     "name": "Index",
     "src": "resources/js/pages/progress/Index.svelte",
     "isDynamicEntry": true,
     "imports": [
       "_utils-DKenN4f-.js",
       "_wayfinder-BRQuM_6D.js",
+      "_calendar-days-Xr2OgTmn.js",
+      "_flame-s5GaxTzd.js",
       "resources/js/app.ts",
       "_AppHead-DwhRRnqF.js",
       "_badge-B9tqNZt4.js",
-      "_card-CaCshrea.js"
+      "_card-CaCshrea.js",
+      "_BodyMap-CUVGi2H4.js"
     ]
   },
   "resources/js/pages/routines/Index.svelte": {
-    "file": "assets/Index-P9YpNLqs.js",
+    "file": "assets/Index-W7ZCxKDh.js",
     "name": "Index",
     "src": "resources/js/pages/routines/Index.svelte",
     "isDynamicEntry": true,
@@ -533,25 +580,26 @@
     ]
   },
   "resources/js/pages/routines/Show.svelte": {
-    "file": "assets/Show-D8VR1TLq.js",
+    "file": "assets/Show-BpjgFy4t.js",
     "name": "Show",
     "src": "resources/js/pages/routines/Show.svelte",
     "isDynamicEntry": true,
     "imports": [
       "_utils-DKenN4f-.js",
       "_wayfinder-BRQuM_6D.js",
+      "_favorites-BiOzqa_g.js",
       "resources/js/app.ts",
       "_AppHead-DwhRRnqF.js",
       "_badge-B9tqNZt4.js",
       "_card-CaCshrea.js",
       "_workout-sessions-BOklClBn.js",
       "_input-CoA2rbSa.js",
-      "_ExerciseDetailDialog-BysON925.js",
-      "_ExercisePickerDialog-CnwRsfdB.js"
+      "_BodyMap-CUVGi2H4.js",
+      "_ExercisePickerDialog-8aB36ryd.js"
     ]
   },
   "resources/js/pages/settings/Appearance.svelte": {
-    "file": "assets/Appearance-LVjwDl6v.js",
+    "file": "assets/Appearance-D7gJ4ucI.js",
     "name": "Appearance",
     "src": "resources/js/pages/settings/Appearance.svelte",
     "isDynamicEntry": true,
@@ -564,7 +612,7 @@
     ]
   },
   "resources/js/pages/settings/Profile.svelte": {
-    "file": "assets/Profile-DwIFkMLR.js",
+    "file": "assets/Profile-BkPYqGci.js",
     "name": "Profile",
     "src": "resources/js/pages/settings/Profile.svelte",
     "isDynamicEntry": true,
@@ -584,7 +632,7 @@
     ]
   },
   "resources/js/pages/settings/Security.svelte": {
-    "file": "assets/Security-xXFkqIXX.js",
+    "file": "assets/Security-BKXLFA0T.js",
     "name": "Security",
     "src": "resources/js/pages/settings/Security.svelte",
     "isDynamicEntry": true,
@@ -607,7 +655,7 @@
     ]
   },
   "resources/js/pages/workout/Show.svelte": {
-    "file": "assets/Show-uuHqA4zn.js",
+    "file": "assets/Show-BQbis_XQ.js",
     "name": "Show",
     "src": "resources/js/pages/workout/Show.svelte",
     "isDynamicEntry": true,
@@ -615,6 +663,7 @@
       "_utils-DKenN4f-.js",
       "_wayfinder-BRQuM_6D.js",
       "_Icon-BL44cOJV.js",
+      "_favorites-BiOzqa_g.js",
       "resources/js/app.ts",
       "_AppHead-DwhRRnqF.js",
       "_badge-B9tqNZt4.js",
@@ -622,8 +671,7 @@
       "_workout-sessions-BOklClBn.js",
       "_input-CoA2rbSa.js",
       "_label-gKX_gOX1.js",
-      "_ExerciseDetailDialog-BysON925.js",
-      "_ExercisePickerDialog-CnwRsfdB.js"
+      "_ExercisePickerDialog-8aB36ryd.js"
     ]
   }
 }
